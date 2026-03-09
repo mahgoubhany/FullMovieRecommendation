@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Recommender</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎬 Movie Recommender</h1>
+            <p class="subtitle">Discover your next favorite movie</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="recommendations">Recommendations</button>
+            <button class="tab-btn" data-tab="watch-later">Watch Later</button>
+        </nav>
+
+        <!-- Recommendations Tab -->
+        <div id="recommendations-tab" class="tab-content active">
+            <div class="search-section">
+                <h2>Find Movies</h2>
+                <form id="recommendation-form">
+                    <div class="form-group">
+                        <label for="genres">Genres (select multiple):</label>
+                        <div class="genre-checkboxes">
+                            <label><input type="checkbox" name="genres" value="Action"> Action</label>
+                            <label><input type="checkbox" name="genres" value="Adventure"> Adventure</label>
+                            <label><input type="checkbox" name="genres" value="Animation"> Animation</label>
+                            <label><input type="checkbox" name="genres" value="Comedy"> Comedy</label>
+                            <label><input type="checkbox" name="genres" value="Crime"> Crime</label>
+                            <label><input type="checkbox" name="genres" value="Documentary"> Documentary</label>
+                            <label><input type="checkbox" name="genres" value="Drama"> Drama</label>
+                            <label><input type="checkbox" name="genres" value="Family"> Family</label>
+                            <label><input type="checkbox" name="genres" value="Fantasy"> Fantasy</label>
+                            <label><input type="checkbox" name="genres" value="History"> History</label>
+                            <label><input type="checkbox" name="genres" value="Horror"> Horror</label>
+                            <label><input type="checkbox" name="genres" value="Music"> Music</label>
+                            <label><input type="checkbox" name="genres" value="Mystery"> Mystery</label>
+                            <label><input type="checkbox" name="genres" value="Romance"> Romance</label>
+                            <label><input type="checkbox" name="genres" value="Science Fiction"> Science Fiction</label>
+                            <label><input type="checkbox" name="genres" value="Thriller"> Thriller</label>
+                            <label><input type="checkbox" name="genres" value="War"> War</label>
+                            <label><input type="checkbox" name="genres" value="Western"> Western</label>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="year-min">Year From:</label>
+                            <input type="number" id="year-min" name="year_min" min="1900" max="2024" placeholder="e.g., 2000">
+                        </div>
+                        <div class="form-group">
+                            <label for="year-max">Year To:</label>
+                            <input type="number" id="year-max" name="year_max" min="1900" max="2024" placeholder="e.g., 2024">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="page">Page:</label>
+                            <input type="number" id="page" name="page" min="1" value="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="page-size">Page Size:</label>
+                            <input type="number" id="page-size" name="page_size" min="1" max="100" value="20">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Get Recommendations</button>
+                </form>
+            </div>
+
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Loading recommendations...</p>
+            </div>
+
+            <div id="results-section" class="results-section hidden">
+                <div class="results-header">
+                    <h2>Recommendations</h2>
+                    <p id="total-count" class="total-count"></p>
+                </div>
+                <div id="results" class="movie-grid"></div>
+                <div id="pagination" class="pagination"></div>
+            </div>
+        </div>
+
+        <!-- Watch Later Tab -->
+        <div id="watch-later-tab" class="tab-content">
+            <div class="watch-later-header">
+                <h2>My Watch Later List</h2>
+                <button id="refresh-watch-later" class="btn-secondary">Refresh</button>
+            </div>
+            <div id="watch-later-loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Loading watch later list...</p>
+            </div>
+            <div id="watch-later-results" class="movie-grid"></div>
+            <div id="watch-later-empty" class="empty-state hidden">
+                <p>Your watch later list is empty. Add movies from recommendations!</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
+
+
